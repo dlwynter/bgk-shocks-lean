@@ -5,7 +5,7 @@ title: "Large-amplitude shock profiles for the BGK equation"
 authors:
   - family-names: "Wynter"
     given-names: "Dominic"
-version: "0.1.0"
+version: "0.1.1"
 keywords:
   - BGK equation
   - kinetic theory
