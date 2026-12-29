@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this Lean formalization using the version you checked."
+type: software
+title: "Large-amplitude shock profiles for the BGK equation"
+authors:
+  - family-names: "Wynter"
+    given-names: "Dominic"
+version: "0.1.0"
+keywords:
+  - BGK equation
+  - kinetic theory
+  - shock profiles
+  - Lean 4
+  - formal verification

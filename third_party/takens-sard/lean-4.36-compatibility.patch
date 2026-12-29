@@ -1,0 +1,609 @@
+--- a/TakensFormal/ForMathlib/SardMoreira/Chart.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/Chart.lean
+@@ -1,13 +1,20 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Calculus.ContDiff.Comp
+-import Mathlib.Analysis.Calculus.Implicit
+-import Mathlib.Analysis.Normed.Module.HahnBanach
+-import TakensFormal.ForMathlib.SardMoreira.ImplicitFunction
+-import TakensFormal.ForMathlib.SardMoreira.LocalEstimates
++public import Mathlib.Analysis.Calculus.ContDiff.Comp
++public import Mathlib.Analysis.Calculus.Implicit
++import all Mathlib.Analysis.Calculus.Implicit
++public import Mathlib.Analysis.Calculus.ContDiff.RCLike
++public import Mathlib.Analysis.Normed.Module.HahnBanach
++public import TakensFormal.ForMathlib.SardMoreira.ImplicitFunction
++public import TakensFormal.ForMathlib.SardMoreira.LocalEstimates
++
++@[expose] public section
++
+ 
+ /-!
+ # Moreira's charts
+--- a/TakensFormal/ForMathlib/SardMoreira/ChartEstimates.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/ChartEstimates.lean
+@@ -1,11 +1,16 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+-import Mathlib.MeasureTheory.Measure.Hausdorff
+-import TakensFormal.ForMathlib.SardMoreira.Chart
++public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
++public import Mathlib.MeasureTheory.Measure.Hausdorff
++public import TakensFormal.ForMathlib.SardMoreira.Chart
++
++@[expose] public section
++
+ 
+ /-!
+ # Estimates in Moreira's charts
+@@ -229,7 +234,8 @@
+     (hfk : ∀ᶠ y in 𝓝[s] (ψ x), ContDiffPointwiseHolderAt k α f y)
+     (hf₀ : f =ᶠ[𝓝[s] (ψ x)] 0) :
+     (fun y ↦ f (ψ (x.1, y))) =O[𝓝 x.2] (fun y ↦ ‖y - x.2‖ ^ (k + α : ℝ)) := by
+-  set e : G ≃L[ℝ] ULift.{v} G := .symm ⟨ULift.moduleEquiv, by fun_prop, by fun_prop⟩
++  set e : G ≃L[ℝ] ULift.{v} G :=
++    .symm ⟨ULift.moduleEquiv, continuous_uliftDown, continuous_uliftUp⟩
+   set g : E × F → ULift.{v} G := e ∘ f
+   have hgk : ∀ᶠ y in 𝓝[s] (ψ x), ContDiffPointwiseHolderAt k α g y :=
+     hfk.mono fun _ ↦ e.contDiffPointwiseHolderAt_left_comp.mpr
+--- a/TakensFormal/ForMathlib/SardMoreira/ContDiff.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/ContDiff.lean
+@@ -1,15 +1,20 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Analytic.Composition
+-import Mathlib.Analysis.Asymptotics.Lemmas
+-import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+-import Mathlib.Analysis.Calculus.ContDiff.Operations
+-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+-import Mathlib.Topology.UnitInterval
+-import TakensFormal.ForMathlib.SardMoreira.ToMathlib.ContinuousLinearMap
++public import Mathlib.Analysis.Analytic.Composition
++public import Mathlib.Analysis.Asymptotics.Lemmas
++public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
++public import Mathlib.Analysis.Calculus.ContDiff.Operations
++public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
++public import Mathlib.Topology.UnitInterval
++public import TakensFormal.ForMathlib.SardMoreira.ToMathlib.ContinuousLinearMap
++
++@[expose] public section
++
+ 
+ /-!
+ # Derivatives of local inverses and Faà di Bruno estimates
+--- a/TakensFormal/ForMathlib/SardMoreira/ContDiffMoreiraHolder.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/ContDiffMoreiraHolder.lean
+@@ -1,12 +1,17 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Calculus.ContDiffHolder.Pointwise
+-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+-import TakensFormal.ForMathlib.SardMoreira.ContDiff
+-import TakensFormal.ForMathlib.SardMoreira.ContinuousMultilinearMap
++public import Mathlib.Analysis.Calculus.ContDiffHolder.Pointwise
++public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
++public import TakensFormal.ForMathlib.SardMoreira.ContDiff
++public import TakensFormal.ForMathlib.SardMoreira.ContinuousMultilinearMap
++
++@[expose] public section
++
+ 
+ /-!
+ # Pointwise Hölder regularity of local inverses
+--- a/TakensFormal/ForMathlib/SardMoreira/ContinuousMultilinearMap.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/ContinuousMultilinearMap.lean
+@@ -1,11 +1,16 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Asymptotics.Lemmas
+-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+-import TakensFormal.ForMathlib.SardMoreira.ToMathlib.ContinuousLinearMap
++public import Mathlib.Analysis.Asymptotics.Lemmas
++public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
++public import TakensFormal.ForMathlib.SardMoreira.ToMathlib.ContinuousLinearMap
++
++@[expose] public section
++
+ 
+ /-!
+ # Auxiliary theorems about continuous multilinear maps
+--- a/TakensFormal/ForMathlib/SardMoreira/ImplicitFunction.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/ImplicitFunction.lean
+@@ -1,11 +1,16 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Calculus.Implicit
+-import TakensFormal.ForMathlib.SardMoreira.ContDiffMoreiraHolder
+-import TakensFormal.ForMathlib.SardMoreira.LinearAlgebra
++public import Mathlib.Analysis.Calculus.Implicit
++public import TakensFormal.ForMathlib.SardMoreira.ContDiffMoreiraHolder
++public import TakensFormal.ForMathlib.SardMoreira.LinearAlgebra
++
++@[expose] public section
++
+ 
+ /-!
+ # Implicit function theorem with complemented kernel and range
+@@ -64,16 +69,18 @@
+     rintro ⟨_, x, rfl⟩
+     use x
+     simp_all
+-  let φ := implicitFunctionDataOfComplemented (hrange.choose ∘ f) (hrange.choose ∘L f')
+-    (hrange.choose.hasStrictFDerivAt.comp a hf) hrange_eq (by rwa [hker_eq])
+   refine
+-    { __ := φ,
++    { leftFun := hrange.choose ∘ f,
++      leftDeriv := hrange.choose ∘L f',
++      pt := a,
++      hasStrictFDerivAt_leftFun := hrange.choose.hasStrictFDerivAt.comp a hf,
++      range_leftDeriv := hrange_eq,
+       rightFun := hker.choose
+       rightDeriv := hker.choose
+       range_rightDeriv := LinearMap.range_eq_of_proj (Classical.choose_spec hker)
+       hasStrictFDerivAt_rightFun := hker.choose.hasStrictFDerivAt
+       isCompl_ker := ?_ }
+-  simpa only [φ, implicitFunctionDataOfComplemented, hker_eq]
++  simpa only [hker_eq]
+     using LinearMap.isCompl_of_proj hker.choose_spec
+ 
+ /-- The local homeomorphism given by `implicitFunctionDataOfComplementedKerRange`. -/
+@@ -104,7 +111,7 @@
+   -- `simp [implicitToOpenPartialHomeomorphOfComplementedKerRange,
+   --  implicitFunctionDataOfComplementedKerRange]` works but it's much slower
+   simp only [implicitToOpenPartialHomeomorphOfComplementedKerRange,
+-    implicitFunctionDataOfComplementedKerRange, implicitFunctionDataOfComplemented,
++    implicitFunctionDataOfComplementedKerRange,
+     Function.comp_apply, ImplicitFunctionData.toOpenPartialHomeomorph_apply]
+ 
+ theorem coe_implicitToOpenPartialHomeomorphOfComplementedKerRange {f : E → F} {f' : E →L[𝕜] F}
+--- a/TakensFormal/ForMathlib/SardMoreira/LebesgueDensity.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/LebesgueDensity.lean
+@@ -1,24 +1,30 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Real.Sqrt
+-import Mathlib.Dynamics.Ergodic.Action.Regular
+-import Mathlib.LinearAlgebra.FreeModule.PID
+-import Mathlib.MeasureTheory.Constructions.HaarToSphere
+-import Mathlib.MeasureTheory.Constructions.Polish.Basic
+-import Mathlib.MeasureTheory.Covering.Besicovitch
+-import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+-import Mathlib.MeasureTheory.Measure.Haar.Unique
+-import Mathlib.RingTheory.SimpleRing.Principal
+-import Mathlib.Topology.EMetricSpace.Paracompact
+-import Mathlib.Topology.Separation.CompletelyRegular
+-import TakensFormal.ForMathlib.SardMoreira.MeasureBallSemicontinuous
+-import TakensFormal.ForMathlib.SardMoreira.MeasureComap
+-import TakensFormal.ForMathlib.SardMoreira.NormedSpace
+-import TakensFormal.ForMathlib.SardMoreira.Topology
+-import TakensFormal.ForMathlib.SardMoreira.UpperLowerSemicontinuous
++public import Mathlib.Analysis.Real.Sqrt
++public import Mathlib.Dynamics.Ergodic.Action.Regular
++public import Mathlib.LinearAlgebra.FreeModule.PID
++public import Mathlib.MeasureTheory.Constructions.HaarToSphere
++public import Mathlib.MeasureTheory.Constructions.Polish.Basic
++public import Mathlib.MeasureTheory.Covering.Besicovitch
++public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
++public import Mathlib.MeasureTheory.Measure.Haar.Unique
++public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
++public import Mathlib.RingTheory.SimpleRing.Principal
++public import Mathlib.Topology.EMetricSpace.Paracompact
++public import Mathlib.Topology.Separation.CompletelyRegular
++public import TakensFormal.ForMathlib.SardMoreira.MeasureBallSemicontinuous
++public import TakensFormal.ForMathlib.SardMoreira.MeasureComap
++public import TakensFormal.ForMathlib.SardMoreira.NormedSpace
++public import TakensFormal.ForMathlib.SardMoreira.Topology
++public import TakensFormal.ForMathlib.SardMoreira.UpperLowerSemicontinuous
++
++@[expose] public section
++
+ 
+ /-!
+ # Lebesgue density and measures of radial sets
+@@ -263,7 +269,8 @@
+     contrapose! hx
+     apply hδ
+     · exact fun _ ↦ And.left
+-    · convert hx
++    · convert hx using 1
++      congr 1
+       ext t
+       simp [t.2.out.le]
+   obtain ⟨ε', hε'₀, hε'⟩ : ∃ ε' : ℝ≥0, 0 < ε' ∧ ε' < ε :=
+--- a/TakensFormal/ForMathlib/SardMoreira/LinearAlgebra.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/LinearAlgebra.lean
+@@ -1,12 +1,17 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Basic.Real.Basic
+-import Mathlib.LinearAlgebra.Dimension.Constructions
+-import Mathlib.LinearAlgebra.Dimension.LinearMap
+-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
++public import Mathlib.Basic.Real.Basic
++public import Mathlib.LinearAlgebra.Dimension.Constructions
++public import Mathlib.LinearAlgebra.Dimension.LinearMap
++public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
++
++@[expose] public section
++
+ 
+ /-!
+ # Rank of a map whose first component is a projection
+--- a/TakensFormal/ForMathlib/SardMoreira/LocalEstimates.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/LocalEstimates.lean
+@@ -1,16 +1,22 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Calculus.DiffContOnCl
+-import Mathlib.Analysis.Calculus.LineDeriv.Basic
+-import Mathlib.Analysis.Normed.Affine.AddTorsor
+-import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+-import TakensFormal.ForMathlib.SardMoreira.ContDiff
+-import TakensFormal.ForMathlib.SardMoreira.LebesgueDensity
++public import Mathlib.Analysis.Calculus.DiffContOnCl
++public import Mathlib.Analysis.Calculus.LineDeriv.Basic
++public import Mathlib.Analysis.Calculus.MeanValue
++public import Mathlib.Analysis.Normed.Affine.AddTorsor
++public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
++public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
++public import TakensFormal.ForMathlib.SardMoreira.ContDiff
++public import TakensFormal.ForMathlib.SardMoreira.LebesgueDensity
++
++@[expose] public section
++
+ 
+ /-!
+ # Local estimates at Lebesgue density points
+--- a/TakensFormal/ForMathlib/SardMoreira/MainTheorem.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/MainTheorem.lean
+@@ -1,16 +1,23 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Normed.Module.Completion
+-import Mathlib.Topology.MetricSpace.HausdorffDimension
+-import TakensFormal.ForMathlib.SardMoreira.ChartEstimates
+-import TakensFormal.ForMathlib.SardMoreira.ContDiffMoreiraHolder
+-import TakensFormal.ForMathlib.SardMoreira.ImplicitFunction
+-import TakensFormal.ForMathlib.SardMoreira.LinearAlgebra
+-import TakensFormal.ForMathlib.SardMoreira.OuterMeasureDeriv
+-import TakensFormal.ForMathlib.SardMoreira.WithRPowDist
++public import Mathlib.Analysis.Normed.Module.Completion
++import all Mathlib.Analysis.Calculus.Implicit
++public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
++public import Mathlib.Topology.MetricSpace.HausdorffDimension
++public import TakensFormal.ForMathlib.SardMoreira.ChartEstimates
++public import TakensFormal.ForMathlib.SardMoreira.ContDiffMoreiraHolder
++public import TakensFormal.ForMathlib.SardMoreira.ImplicitFunction
++public import TakensFormal.ForMathlib.SardMoreira.LinearAlgebra
++public import TakensFormal.ForMathlib.SardMoreira.OuterMeasureDeriv
++public import TakensFormal.ForMathlib.SardMoreira.WithRPowDist
++
++@[expose] public section
++
+ 
+ /-!
+ # Moreira's version of the Morse–Sard theorem
+@@ -486,7 +493,8 @@
+     hausdorffMeasure_image_null_of_isLittleO hk hnp hn (fun x hx ↦ hcE x hx.1) fun x hx ↦ by
+       simpa [t, dist_eq_norm_sub] using hx.2
+   have ht' : μH[d] (g '' (s \ t)) = 0 := by
+-    apply hausdorffMeasure_image_null_of_isBigO hk hn (fun x hx ↦ hcE x hx.1)
++    apply hausdorffMeasure_image_null_of_isBigO (s := s \ t) hk hn
++      (fun x hx ↦ hcE x hx.1)
+     · intro x hx
+       refine .trans ?_ (h_isBigO x hx.1)
+       refine .of_norm_norm ?_
+--- a/TakensFormal/ForMathlib/SardMoreira/MeasureBallSemicontinuous.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/MeasureBallSemicontinuous.lean
+@@ -1,13 +1,19 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Normed.Order.Lattice
+-import Mathlib.Analysis.Real.Sqrt
+-import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+-import Mathlib.MeasureTheory.Measure.OpenPos
+-import Mathlib.Topology.Order.LowerUpperTopology
++public import Mathlib.Analysis.Normed.Order.Lattice
++public import Mathlib.Analysis.Real.Sqrt
++public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
++public import Mathlib.MeasureTheory.Measure.OpenPos
++public import Mathlib.Topology.Order.LowerUpperTopology
++public import Mathlib.Topology.Order.AtTopBotIxx
++
++@[expose] public section
++
+ 
+ /-!
+ # Semicontinuity of the measure of balls
+@@ -78,7 +84,12 @@
+   obtain ⟨r₂, hr₁r₂, hr₂r⟩ : ∃ r₂, r₁ < r₂ ∧ r₂ < r := exists_between hr₁
+   have H : ∀ᶠ xr : X × WithUpper ℝ in 𝓝 (x, WithUpper.toUpper r),
+       xr.1 ∈ ball x (r₂ - r₁) ∧ r₂ < WithUpper.toUpper.symm xr.2 :=
+-    prod_mem_nhds (ball_mem_nhds _ (sub_pos.2 hr₁r₂)) (eventually_gt_nhds hr₂r)
++    by
++      have hu : ∀ᶠ t : WithUpper ℝ in 𝓝 (WithUpper.toUpper r),
++          r₂ < WithUpper.toUpper.symm t := by
++        change ∀ᶠ t : WithUpper ℝ in 𝓝 (WithUpper.toUpper r), WithUpper.toUpper r₂ < t
++        exact eventually_gt_nhds (show WithUpper.toUpper r₂ < WithUpper.toUpper r from hr₂r)
++      exact prod_mem_nhds (ball_mem_nhds x (sub_pos.2 hr₁r₂)) hu
+   refine H.mono ?_
+   simp only [Prod.forall, WithUpper.toUpper.surjective.forall, Equiv.symm_apply_apply, mem_ball]
+   rintro y r' ⟨hy, hr'⟩
+--- a/TakensFormal/ForMathlib/SardMoreira/MeasureComap.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/MeasureComap.lean
+@@ -1,10 +1,15 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Normed.Group.Basic
+-import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
++public import Mathlib.Analysis.Normed.Group.Basic
++public import Mathlib.MeasureTheory.Measure.Typeclasses.SFinite
++
++@[expose] public section
++
+ 
+ /-!
+ # Pullbacks of measures
+--- a/TakensFormal/ForMathlib/SardMoreira/NormedSpace.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/NormedSpace.lean
+@@ -1,9 +1,14 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Normed.Module.Basic
++public import Mathlib.Analysis.Normed.Module.Basic
++
++@[expose] public section
++
+ 
+ /-!
+ # Scalar multiplication by nonnegative reals
+--- a/TakensFormal/ForMathlib/SardMoreira/OuterMeasureDeriv.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/OuterMeasureDeriv.lean
+@@ -1,12 +1,17 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.MeasureTheory.Covering.Besicovitch
+-import Mathlib.MeasureTheory.Covering.Vitali
+-import Mathlib.MeasureTheory.Measure.Hausdorff
+-import TakensFormal.ForMathlib.SardMoreira.UnifDoublingCover
++public import Mathlib.MeasureTheory.Covering.Besicovitch
++public import Mathlib.MeasureTheory.Covering.Vitali
++public import Mathlib.MeasureTheory.Measure.Hausdorff
++public import TakensFormal.ForMathlib.SardMoreira.UnifDoublingCover
++
++@[expose] public section
++
+ 
+ /-!
+ # Outer measures of images under maps with small local distortion
+--- a/TakensFormal/ForMathlib/SardMoreira/ToMathlib/ContinuousLinearMap.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/ToMathlib/ContinuousLinearMap.lean
+@@ -1,10 +1,15 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Analysis.Asymptotics.Lemmas
+-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
++public import Mathlib.Analysis.Asymptotics.Lemmas
++public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
++
++@[expose] public section
++
+ 
+ /-!
+ # Auxiliary theorems about continuous linear maps
+--- a/TakensFormal/ForMathlib/SardMoreira/Topology.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/Topology.lean
+@@ -1,9 +1,14 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Topology.NhdsWithin
++public import Mathlib.Topology.NhdsWithin
++
++@[expose] public section
++
+ 
+ /-!
+ # Eventually in neighbourhoods within an open set
+--- a/TakensFormal/ForMathlib/SardMoreira/UnifDoublingCover.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/UnifDoublingCover.lean
+@@ -1,12 +1,17 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+-import Mathlib.MeasureTheory.Covering.Vitali
+-import Mathlib.MeasureTheory.Measure.Doubling
+-import Mathlib.MeasureTheory.Measure.Regular
++public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
++public import Mathlib.MeasureTheory.Covering.Vitali
++public import Mathlib.MeasureTheory.Measure.Doubling
++public import Mathlib.MeasureTheory.Measure.Regular
++
++@[expose] public section
++
+ 
+ /-!
+ # Coverings of null sets for doubling measures
+--- a/TakensFormal/ForMathlib/SardMoreira/UpperLowerSemicontinuous.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/UpperLowerSemicontinuous.lean
+@@ -1,10 +1,15 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.Topology.Order.LowerUpperTopology
+-import Mathlib.Topology.Semicontinuity.Basic
++public import Mathlib.Topology.Order.LowerUpperTopology
++public import Mathlib.Topology.Semicontinuity.Basic
++
++@[expose] public section
++
+ 
+ /-!
+ # Semicontinuity through the lower and upper topologies
+--- a/TakensFormal/ForMathlib/SardMoreira/WithRPowDist.lean
++++ b/TakensFormal/ForMathlib/SardMoreira/WithRPowDist.lean
+@@ -1,12 +1,17 @@
++module
++
+ /-
+ Copyright (c) 2025 Yury G. Kudryashov. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Yury G. Kudryashov
+ -/
+-import Mathlib.MeasureTheory.Measure.Doubling
+-import Mathlib.MeasureTheory.Measure.Hausdorff
+-import Mathlib.MeasureTheory.Measure.Regular
+-import Mathlib.Topology.MetricSpace.Snowflaking
++public import Mathlib.MeasureTheory.Measure.Doubling
++public import Mathlib.MeasureTheory.Measure.Hausdorff
++public import Mathlib.MeasureTheory.Measure.Regular
++public import Mathlib.Topology.MetricSpace.Snowflaking
++
++@[expose] public section
++
+ 
+ /-!
+ # Measures on a snowflaked space
+--- a/TakensFormal/Sard.lean
++++ b/TakensFormal/Sard.lean
+@@ -1,10 +1,15 @@
++module
++
+ /-
+ Copyright (c) 2026 Nelson Spence. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Nelson Spence
+ -/
+-import TakensFormal.SardInfra
+-import TakensFormal.ForMathlib.SardMoreira.MainTheorem
++public import TakensFormal.SardInfra
++public import TakensFormal.ForMathlib.SardMoreira.MainTheorem
++
++@[expose] public section
++
+ 
+ /-!
+ # Sard's theorem at the sharp finite regularity
+--- a/TakensFormal/SardInfra.lean
++++ b/TakensFormal/SardInfra.lean
+@@ -1,15 +1,20 @@
++module
++
+ /-
+ Copyright (c) 2026 Nelson Spence. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Nelson Spence
+ -/
+-import Mathlib.Analysis.Calculus.ContDiff.Basic
+-import Mathlib.Analysis.Calculus.ContDiff.Comp
+-import Mathlib.Analysis.Normed.Module.FiniteDimension
+-import Mathlib.LinearAlgebra.Dimension.Free
+-import Mathlib.MeasureTheory.Function.Jacobian
+-import Mathlib.MeasureTheory.Measure.Haar.Unique
+-import Mathlib.Topology.MetricSpace.HausdorffDimension
++public import Mathlib.Analysis.Calculus.ContDiff.Basic
++public import Mathlib.Analysis.Calculus.ContDiff.Comp
++public import Mathlib.Analysis.Normed.Module.FiniteDimension
++public import Mathlib.LinearAlgebra.Dimension.Free
++public import Mathlib.MeasureTheory.Function.Jacobian
++public import Mathlib.MeasureTheory.Measure.Haar.Unique
++public import Mathlib.Topology.MetricSpace.HausdorffDimension
++
++@[expose] public section
++
+ 
+ /-!
+ # Critical values: equidimensional and low-dimensional Sard

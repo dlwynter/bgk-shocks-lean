@@ -1,0 +1,17 @@
+name = "bgk"
+version = "0.1.0"
+defaultTargets = ["BGK"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "9bdd0bc71aaae0fd83889f9aacd70c32fccd1bcd"
+
+[[lean_lib]]
+name = "BGK"
+
+[[lean_lib]]
+name = "TakensFormal"
